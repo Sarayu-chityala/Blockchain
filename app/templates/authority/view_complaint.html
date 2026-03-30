@@ -1,0 +1,183 @@
+{% extends "_base.html" %}
+{% block title %}Review #{{ complaint.id }} • BlockComplaint{% endblock %}
+{% block content %}
+<div class="container py-5">
+	<div class="d-flex justify-content-between align-items-center mb-3">
+		<h2 class="mb-0">Complaint #{{ complaint.id }}</h2>
+		<span class="badge badge-status text-uppercase">{{ complaint.status }}</span>
+	</div>
+	<div class="row g-4">
+		<div class="col-lg-8">
+			<div class="card p-4 mb-4">
+				<h5 class="mb-2">Title</h5>
+				<div class="text-muted">{{ complaint.title }}</div>
+			</div>
+			<div class="card p-4 mb-4">
+				<h5 class="mb-2">Details</h5>
+				<pre class="mb-0" style="white-space: pre-wrap;">{{ complaint.text }}</pre>
+			</div>
+			<div class="card p-4">
+				<h5 class="mb-3">Evidence</h5>
+				{% if evidence %}
+				<ul class="list-unstyled mb-0">
+					{% for e in evidence %}
+					<li class="mb-3">
+						<div class="fw-semibold">{{ e.filename }} <span class="text-muted">({{ e.mime_type }}, {{ e.size_bytes }} bytes)</span>
+						</div>
+						{% if e.ipfs_cid %}
+						{% if e.mime_type.startswith('image/') %}
+						<img class="img-fluid rounded border" src="https://ipfs.io/ipfs/{{ e.ipfs_cid }}"
+							alt="{{ e.filename }}" style="max-width:480px"
+							onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+						<div class="alert alert-warning mt-2" style="display:none;">Image could not be loaded from IPFS
+						</div>
+						{% endif %}
+						<div class="small mt-1">
+							<a href="https://ipfs.io/ipfs/{{ e.ipfs_cid }}" target="_blank" class="me-3">Open via
+								IPFS Gateway</a>
+							<span class="text-muted">CID: {{ e.ipfs_cid }}</span>
+						</div>
+						{% else %}
+						<div class="alert alert-danger mt-2">No IPFS CID available for this file</div>
+						{% endif %}
+						{% if e.web3_storage_cid %}
+						<div class="small mt-1 text-muted">Web3 Storage CID: {{ e.web3_storage_cid }}</div>
+						{% endif %}
+					</li>
+					{% endfor %}
+				</ul>
+				{% else %}
+				<div class="text-muted">No evidence files attached to this complaint.</div>
+				{% endif %}
+			</div>
+		</div>
+		<div class="col-lg-4">
+			<div class="card p-4 mb-4 border-primary">
+				<h6 class="text-uppercase text-muted">🔗 Blockchain Data</h6>
+				{% if complaint.blockchain_tx_hash %}
+				<div class="mt-2">
+					<strong class="d-block">Transaction Hash</strong>
+					<div class="small bg-dark p-2 rounded mt-1 text-break" style="word-break: break-all; max-height: 80px; overflow-y: auto; font-family: monospace;">
+						{{ complaint.blockchain_tx_hash }}
+					</div>
+					<div class="mt-2">
+						<button class="btn btn-sm btn-outline-primary" onclick="showTransactionDetails('{{ complaint.blockchain_tx_hash }}')">View Details</button>
+						<a href="https://etherscan.io/tx/{{ complaint.blockchain_tx_hash }}" target="_blank" class="btn btn-sm btn-outline-secondary">View on Etherscan</a>
+					</div>
+				</div>
+				<hr class="my-3">
+				{% endif %}
+				<strong class="d-block">Complaint ID</strong>
+				<div class="small text-muted">{{ complaint.id }}</div>
+				{% if complaint.metadata_cid %}
+				<div class="mt-3">
+					<strong class="d-block">Metadata CID</strong>
+					<div class="small bg-dark p-2 rounded mt-1 text-break" style="word-break: break-all; font-family: monospace;">
+						{{ complaint.metadata_cid }}
+					</div>
+					<div class="mt-2">
+						<a href="https://ipfs.io/ipfs/{{ complaint.metadata_cid }}" target="_blank" class="btn btn-sm btn-outline-info">View on IPFS</a>
+					</div>
+				</div>
+				{% endif %}
+			</div>
+			<div class="card p-4 mb-4">
+				<h6 class="text-uppercase text-muted">Meta</h6>
+				<div class="small text-muted">Submitted: {{ complaint.created_at }}</div>
+				<div class="small text-muted">Updated: {{ complaint.updated_at }}</div>
+
+				{% if complaint.ai_text_label %}
+				<div class="mt-3 small border-top pt-2">
+					<strong>AI Validation:</strong><br>
+					Label: <span
+						class="badge {% if complaint.ai_text_label == 'ok' %}bg-success{% else %}bg-danger{% endif %}">{{
+						complaint.ai_text_label }}</span><br>
+					Confidence: <span class="text-muted">{{ (complaint.ai_text_score * 100) | round(1) }}%</span>
+				</div>
+				{% endif %}
+			</div>
+			<div class="card p-4 mb-4">
+				<h6 class="text-uppercase text-muted">Update Status</h6>
+				<form method="post" action="/authority/complaints/{{ complaint.id }}/status" class="row g-3">
+					<div class="col-12">
+						<select class="form-select" name="status">
+							<option value="pending">pending</option>
+							<option value="under_review">under_review</option>
+							<option value="resolved">resolved</option>
+							<option value="rejected">rejected</option>
+							<option value="blocked">blocked</option>
+						</select>
+					</div>
+					<div class="col-12">
+						<label class="form-label">Note</label>
+						<input class="form-control" type="text" name="note">
+					</div>
+					<div class="col-12">
+						<button class="btn btn-brand" type="submit">Update</button>
+					</div>
+				</form>
+			</div>
+			<div class="card p-4">
+				<h6 class="text-uppercase text-muted">Status History</h6>
+				<ul class="list-unstyled mb-0 small">
+					{% for h in history %}
+					<li class="mb-2">{{ h.created_at }} — {{ h.from_status }} → {{ h.to_status }} <span
+							class="text-muted">{{ h.note }}</span></li>
+					{% endfor %}
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="mt-4"><a class="btn btn-outline-light" href="/authority/">Back</a></div>
+</div>
+
+<!-- Blockchain Transaction Details Modal -->
+<div class="modal fade" id="txModal" tabindex="-1">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content bg-dark border border-primary">
+			<div class="modal-header border-primary">
+				<h5 class="modal-title">Transaction Details</h5>
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body" id="txDetails">
+				<div class="spinner-border spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showTransactionDetails(txHash) {
+	const modal = new bootstrap.Modal(document.getElementById('txModal'));
+	const detailsDiv = document.getElementById('txDetails');
+	detailsDiv.innerHTML = '<div class="spinner-border spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>';
+	
+	fetch('/blockchain/tx/' + txHash)
+		.then(r => r.json())
+		.then(data => {
+			if (data.error) {
+				detailsDiv.innerHTML = '<div class="alert alert-danger">' + data.error + '</div>';
+			} else {
+				let html = '<table class="table table-sm table-dark"><tbody>';
+				html += '<tr><td><strong>Hash:</strong></td><td style="word-break: break-all;"><code>' + data.hash + '</code></td></tr>';
+				html += '<tr><td><strong>From:</strong></td><td style="word-break: break-all;"><code>' + data.from + '</code></td></tr>';
+				html += '<tr><td><strong>To:</strong></td><td style="word-break: break-all;"><code>' + (data.to || 'Contract Creation') + '</code></td></tr>';
+				html += '<tr><td><strong>Value:</strong></td><td>' + data.value.toFixed(6) + ' ETH</td></tr>';
+				html += '<tr><td><strong>Gas:</strong></td><td>' + data.gas + '</td></tr>';
+				html += '<tr><td><strong>Gas Price:</strong></td><td>' + data.gas_price.toFixed(4) + ' Gwei</td></tr>';
+				html += '<tr><td><strong>Status:</strong></td><td><span class="badge bg-' + (data.status === 'success' ? 'success' : 'danger') + '">' + data.status + '</span></td></tr>';
+				html += '<tr><td><strong>Block:</strong></td><td>' + data.block_number + '</td></tr>';
+				html += '<tr><td><strong>Gas Used:</strong></td><td>' + data.gas_used + '</td></tr>';
+				html += '</tbody></table>';
+				detailsDiv.innerHTML = html;
+			}
+		})
+		.catch(e => {
+			detailsDiv.innerHTML = '<div class="alert alert-danger">Error: ' + e.message + '</div>';
+		});
+	
+	modal.show();
+}
+</script>
+{% endblock %}

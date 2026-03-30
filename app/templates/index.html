@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>BlockComplaint • Secure Public Complaints</title>
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+		<style>
+			:root { --brand:#4ff3c0; --bg:#090e14; --bg2:#0f1722; --text:#e6f1ff; --muted:#9fb1c2; --ring:#2b445e; }
+			body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:
+				radial-gradient(900px 600px at 10% -10%, #123 0%, transparent 60%),
+				radial-gradient(1200px 900px at 110% 0%, #0a2b26 0%, transparent 55%),
+				linear-gradient(180deg, var(--bg), var(--bg2));
+				color: var(--text);
+			}
+			.navbar { background: rgba(15,23,34,.7); border-bottom: 1px solid rgba(255,255,255,.06); }
+			.navbar .navbar-brand { color: var(--brand); font-weight: 700; letter-spacing: .3px; }
+			.navbar .nav-link { color: var(--text); }
+			.navbar .nav-link:hover { color: #d6e6ff; }
+			.btn-brand { background: var(--brand); color: #07291f; border: none; border-radius: 12px; }
+			.btn-brand:hover { background: #3fe2b8; color: #062119; }
+			.btn-ghost { border: 1px solid rgba(255,255,255,.2); color:#e6f1ff; border-radius: 12px; }
+			.btn-ghost:hover { background: rgba(255,255,255,.06); }
+			h1,h2,h3,h4,h5,h6 { color: #f0f6ff; }
+			.lead { color: var(--muted); }
+			.card-glass { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.10); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+			.badge-soft { border: 1px solid rgba(79,243,192,.35); color: var(--brand); background: rgba(79,243,192,.08); }
+			.icon-tile { width: 56px; height: 56px; display: grid; place-items:center; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); color:#bfefff; font-size: 26px; }
+			.hero-grid { position: relative; isolation: isolate; }
+			.hero-grid::after { content:""; position:absolute; inset:0; background:
+				radial-gradient(600px 200px at 25% 10%, rgba(79,243,192,.12), transparent 60%),
+				radial-gradient(800px 300px at 90% -10%, rgba(127,170,255,.10), transparent 65%);
+				pointer-events:none; z-index:-1;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="navbar navbar-expand-lg">
+			<div class="container">
+				<a class="navbar-brand" href="/">BlockComplaint</a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+				<div class="collapse navbar-collapse" id="nav">
+					<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+						<li class="nav-item"><a class="nav-link" href="/citizen/">Citizen</a></li>
+						<li class="nav-item"><a class="nav-link" href="/authority/">Authority</a></li>
+					</ul>
+					<div class="ms-auto">
+						{% if session.get('user_id') %}
+							<a class="btn btn-ghost btn-sm" href="/logout">Logout</a>
+						{% else %}
+							<a class="btn btn-ghost btn-sm" href="/login">Login</a>
+							<a class="btn btn-brand btn-sm ms-2" href="/register">Get Started</a>
+						{% endif %}
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<!-- Section 1: HERO -->
+		<section class="py-5 hero-grid">
+			<div class="container py-3 py-lg-5">
+				<div class="row align-items-center g-4 g-lg-5">
+					<div class="col-lg-7">
+						<span class="badge badge-soft rounded-pill px-3 py-2 mb-3">Public Trust • Encrypted Evidence • AI-Assisted</span>
+						<h1 class="display-5 fw-bold mb-3">Report issues with confidence.<br>Protect evidence. Accelerate resolution.</h1>
+						<p class="lead mb-4">A beautiful citizen-to-authority portal. Encrypted evidence pinned on Pinata, AI deepfake detection for images, and text validation to keep noise out.</p>
+						<div class="d-flex gap-3">
+							<a class="btn btn-brand btn-lg px-4" href="/register"><i class="bi bi-rocket-takeoff me-2"></i>Start now</a>
+							<a class="btn btn-ghost btn-lg px-4" href="/citizen/"><i class="bi bi-person-badge me-2"></i>Citizen Portal</a>
+							<a class="btn btn-ghost btn-lg px-4" href="/authority/"><i class="bi bi-shield-check me-2"></i>Authority Portal</a>
+						</div>
+					</div>
+					<div class="col-lg-5">
+						<div class="card-glass p-4 p-md-5">
+							<div class="d-flex align-items-center mb-3">
+								<div class="icon-tile me-3"><i class="bi bi-lock-fill"></i></div>
+								<div>
+									<h5 class="mb-1">Encrypted Evidence</h5>
+									<p class="mb-0 small text-secondary">Files encrypted client/server-side and pinned via Pinata with durable CIDs.</p>
+								</div>
+							</div>
+							<div class="d-flex align-items-center mb-3">
+								<div class="icon-tile me-3"><i class="bi bi-eye"></i></div>
+								<div>
+									<h5 class="mb-1">AI Image Checks</h5>
+									<p class="mb-0 small text-secondary">Deepfake risk signals and manipulation hints for reviewers.</p>
+								</div>
+							</div>
+							<div class="d-flex align-items-center">
+								<div class="icon-tile me-3"><i class="bi bi-pen"></i></div>
+								<div>
+									<h5 class="mb-1">Smart Text Validation</h5>
+									<p class="mb-0 small text-secondary">Blocks gibberish and abuse before submission to keep queues clean.</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 2: FEATURES (3 cards with icons) -->
+		<section class="py-5">
+			<div class="container">
+				<div class="row g-4">
+					<div class="col-lg-4">
+						<div class="card-glass p-4 h-100">
+							<div class="icon-tile mb-3"><i class="bi bi-hdd-network"></i></div>
+							<h4 class="mb-2">Pinata + IPFS</h4>
+							<p class="lead fs-6 mb-0">Evidence is encrypted and pinned with Pinata so CIDs stay durable and verifiable.</p>
+						</div>
+					</div>
+					<div class="col-lg-4">
+						<div class="card-glass p-4 h-100">
+							<div class="icon-tile mb-3"><i class="bi bi-robot"></i></div>
+							<h4 class="mb-2">AI Signal Layer</h4>
+							<p class="lead fs-6 mb-0">Vision model flags deepfakes/irrelevancy; text classifier filters spam and threats.</p>
+						</div>
+					</div>
+					<div class="col-lg-4">
+						<div class="card-glass p-4 h-100">
+							<div class="icon-tile mb-3"><i class="bi bi-speedometer2"></i></div>
+							<h4 class="mb-2">Fast, Clean UX</h4>
+							<p class="lead fs-6 mb-0">Minimal steps, inline previews, and clear states for both citizens and authorities.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 3: BUILD & CTA -->
+		<section class="py-5">
+			<div class="container">
+				<div class="row g-4 g-lg-5 align-items-center">
+					<div class="col-lg-6">
+						<div class="card-glass p-4 p-md-5">
+							<h3 class="mb-2">Built with modern, open tech</h3>
+							<ul class="lead fs-6 mb-0">
+								<li class="mb-2"><i class="bi bi-code me-2"></i>Flask (Python) backend & simple HTML/CSS frontend</li>
+								<li class="mb-2"><i class="bi bi-database me-2"></i>PostgreSQL (Neon) for users/complaints</li>
+								<li class="mb-2"><i class="bi bi-link-45deg me-2"></i>IPFS Desktop + Pinata for encrypted evidence CIDs</li>
+								<li class="mb-2"><i class="bi bi-eyeglasses me-2"></i>OpenAI GPT‑4o for text/image validation</li>
+								<li class="mb-2"><i class="bi bi-bootstrap me-2"></i>Bootstrap 5 UI</li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-lg-6">
+						<div class="p-4 p-md-5">
+							<h3 class="mb-3">Start filing or reviewing now</h3>
+							<p class="lead">Create an account and experience a focused complaint flow with strong evidence handling.</p>
+							<div class="d-flex flex-wrap gap-3 mt-2">
+								<a class="btn btn-brand btn-lg px-4" href="/register"><i class="bi bi-pen-fill me-2"></i>Create account</a>
+								<a class="btn btn-ghost btn-lg px-4" href="/citizen/"><i class="bi bi-person me-2"></i>Citizen</a>
+								<a class="btn btn-ghost btn-lg px-4" href="/authority/"><i class="bi bi-shield-lock me-2"></i>Authority</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<footer class="py-4 border-top border-secondary-subtle" style="background: rgba(12,18,28,.5);">
+			<div class="container d-flex flex-wrap justify-content-between align-items-center">
+				<div class="small">© 2025 BlockComplaint • Built for education</div>
+				
+			</div>
+		</footer>
+
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+	</body>
+</html> 

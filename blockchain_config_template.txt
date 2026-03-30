@@ -1,0 +1,12 @@
+# Add these variables to your .env file for blockchain functionality:
+
+# Blockchain Configuration (Ganache)
+GANACHE_URL=http://127.0.0.1:7545
+PRIVATE_KEY=your-ganache-private-key-here
+CONTRACT_ADDRESS=your-deployed-contract-address-here
+
+# Instructions:
+# 1. Start Ganache on port 7545
+# 2. Copy a private key from Ganache accounts
+# 3. Run deploy_contract.py to deploy the smart contract
+# 4. Update CONTRACT_ADDRESS with the deployed contract address

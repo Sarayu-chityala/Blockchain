@@ -1,0 +1,25 @@
+# Copy this content to create your .env file
+
+# Database Configuration
+DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/complaints
+
+# Flask Configuration
+SECRET_KEY=your-secret-key-here
+
+# IPFS Configuration
+IPFS_API=http://127.0.0.1:5001/api/v0
+
+# OpenAI Configuration
+OPENAI_API_KEY=your-openai-api-key-here
+
+# Web3 Storage Configuration
+WEB3_STORAGE_TOKEN=your-web3-storage-token-here
+
+# Blockchain Configuration (Ganache)
+GANACHE_URL=http://127.0.0.1:7545
+PRIVATE_KEY=your-ganache-private-key-here
+
+# File Upload Limits
+MAX_FILE_MB=10
+MAX_FILES_PER_COMPLAINT=5
+MAX_TOTAL_MB=30

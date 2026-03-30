@@ -1,0 +1,14 @@
+body { font-family: Arial, sans-serif; margin: 2rem; }
+h1, h2, h3 { margin-bottom: 0.5rem; }
+nav a { margin-right: 1rem; }
+label { display: block; margin: 0.5rem 0; }
+input, select, textarea { display: block; margin-top: 0.25rem; padding: 0.4rem; width: 24rem; max-width: 100%; }
+button { padding: 0.5rem 1rem; }
+.error { color: #b00020; margin: 0.5rem 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+pre { white-space: pre-wrap; background: #f7f7f7; padding: 0.75rem; } 
+/* Brighten headings */
+h1, h2, h3, h4, h5, h6 { color: #e6f1ff; }
+/* Ensure muted headings are still readable */
+h1.text-muted, h2.text-muted, h3.text-muted, h4.text-muted, h5.text-muted, h6.text-muted { color: #cfe3ff !important; } 
